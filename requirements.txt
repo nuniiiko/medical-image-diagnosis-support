@@ -1,0 +1,13 @@
+torch
+torchvision
+scikit-learn
+pandas
+matplotlib
+seaborn
+opencv-python
+pillow
+streamlit
+psycopg2-binary
+sqlalchemy
+python-dotenv
+grad-cam

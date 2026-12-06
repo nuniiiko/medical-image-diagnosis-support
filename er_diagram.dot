@@ -1,0 +1,66 @@
+digraph ER {
+  graph [rankdir=LR, splines=ortho, nodesep=0.5, ranksep=0.9, fontname="Helvetica", bgcolor="white", pad=0.3,
+         label="Proje 13 · Entity-Relationship Diagram (PostgreSQL)", labelloc=t, fontsize=18];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555", arrowhead=teetee, arrowtail=crowodot, dir=both];
+
+  datasets [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>datasets</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> dataset_id</td></tr>
+    <tr><td align="left">code (chest | brain)</td></tr>
+    <tr><td align="left">modality (X-ray | MRI)</td></tr>
+    <tr><td align="left">class_names TEXT[]</td></tr>
+    <tr><td align="left">num_classes</td></tr></table>>];
+
+  patients [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>patients</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> patient_id</td></tr>
+    <tr><td align="left">anon_code (P-00042)</td></tr>
+    <tr><td align="left">source (kaggle | app_upload)</td></tr>
+    <tr><td align="left">created_at</td></tr></table>>];
+
+  images [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>images</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> image_id</td></tr>
+    <tr><td align="left"><b>FK</b> dataset_id</td></tr>
+    <tr><td align="left"><b>FK</b> patient_id</td></tr>
+    <tr><td align="left">file_path</td></tr>
+    <tr><td align="left">true_label</td></tr>
+    <tr><td align="left">split (train | val | test | inference)</td></tr>
+    <tr><td align="left">width, height, created_at</td></tr></table>>];
+
+  models [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>models</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> model_id</td></tr>
+    <tr><td align="left"><b>FK</b> dataset_id</td></tr>
+    <tr><td align="left">arch (SimpleCNN | DenseNet121)</td></tr>
+    <tr><td align="left">weights_path</td></tr>
+    <tr><td align="left">params_count</td></tr></table>>];
+
+  training_runs [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>training_runs</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> run_id</td></tr>
+    <tr><td align="left"><b>FK</b> model_id</td></tr>
+    <tr><td align="left">epochs, lr, batch_size, img_size</td></tr>
+    <tr><td align="left">accuracy, precision, recall</td></tr>
+    <tr><td align="left">f1, roc_auc</td></tr>
+    <tr><td align="left">train_time_sec, created_at</td></tr></table>>];
+
+  predictions [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#2e7d32"><font color="white"><b>predictions</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> prediction_id</td></tr>
+    <tr><td align="left"><b>FK</b> image_id</td></tr>
+    <tr><td align="left"><b>FK</b> model_id</td></tr>
+    <tr><td align="left"><b>FK</b> run_id</td></tr>
+    <tr><td align="left">predicted_label, confidence</td></tr>
+    <tr><td align="left">probs JSONB, gradcam_path</td></tr>
+    <tr><td align="left">created_at</td></tr></table>>];
+
+  datasets -> images [xlabel="1 : N", arrowhead=crowodot, arrowtail=teetee];
+  patients -> images [xlabel="1 : N"];
+  datasets -> models [xlabel="1 : N"];
+  models -> training_runs [xlabel="1 : N"];
+  images -> predictions [xlabel="1 : N"];
+  models -> predictions [xlabel="1 : N"];
+  training_runs -> predictions [xlabel="1 : N"];
+}
