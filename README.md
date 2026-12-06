@@ -1,7 +1,7 @@
 # AI-Based Pre-Diagnosis Support System for Chest X-ray and Brain MRI
 
-**Introduction to Intelligent Systems (Zeki Sistemlere Giriş) · Project 13**
-Nurefşan Gökçen Tüysüz · Kerime Melda Değer · December 2026
+**Introduction to Intelligent Systems (Zeki Sistemlere Giriş) · 
+Nurefşan Gökçen Tuysuz · Kerime Melda Değer · December 2026
 
 A decision-support system that classifies **chest X-rays** (normal / pneumonia) and **brain MRIs** (glioma / meningioma / no tumour / pituitary), explains every prediction with a **Grad-CAM** heat map, and stores images, models, training runs and predictions in a **PostgreSQL** database. A **Streamlit** web app is used for new predictions, prediction history and model comparison.
 
